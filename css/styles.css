@@ -783,3 +783,17 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .mega-feature .mf-t { position: absolute; left: 24px; right: 24px; bottom: 22px; font-family: var(--serif); font-size: 1.55rem; line-height: 1.15; }
 .mega-feature .mf-t em { color: #E8CF9C; }
 @media (max-width: 1180px) { .mega { display: none !important; } }
+
+/* Meet the founder */
+.founder { background: var(--cream); }
+.founder-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
+.founder-portrait img, .fp-placeholder { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); display: block; }
+.fp-placeholder { background: var(--sand); display: grid; place-items: center; position: relative; overflow: hidden; }
+.fp-placeholder img { width: 46%; height: auto; aspect-ratio: auto; border-radius: 0; opacity: .5; }
+.fp-placeholder span { position: absolute; bottom: 12%; font-family: var(--serif); font-style: italic; font-size: 2.4rem; letter-spacing: .08em; color: var(--clay); opacity: .6; }
+.founder-text h2 { margin-bottom: 8px; }
+.founder-role { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; }
+.founder-text p:not(.founder-role):not(.founder-sign) { color: var(--ink-soft); font-size: 1.02rem; }
+.founder-sign { margin-top: 28px; font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
+.founder-sign span { display: block; font-size: 2.2rem; color: var(--clay); margin-top: 4px; }
+@media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } .founder-portrait { max-width: 360px; } }

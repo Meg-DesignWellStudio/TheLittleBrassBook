@@ -82,7 +82,8 @@
           <a href="guide.html#who-does-what">Architect, Building Designer or Interior Designer?</a>
           <a href="journal.html">The Journal</a>
           <a href="journal.html#ask">Ask a Designer</a>
-          <a href="faq.html">FAQ</a></div>
+          <a href="faq.html">FAQ</a>
+          <a href="index.html#founder">Meet the Founder</a></div>
         <div class="mega-col"><h5>For professionals</h5>
           <a href="builders.html">Builders &amp; Developers</a>
           <a href="join.html">Join the Book</a>
