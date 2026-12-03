@@ -12,6 +12,7 @@
      communication: "frequent" | "milestones" | "detailed"
      decisions:     "decisive" | "explorer"
      vibe:          "calm" | "creative" | "warm" | "efficient"
+   WORK MODES: workModes lists "in-person", "virtual" and/or "travel".
    PROFESSIONAL DETAILS for each member:
      profession:   one of NSD.options.professions (see the California note there)
      licenseNo:    state license number (architects, landscape architects; optional for others)
@@ -44,6 +45,13 @@ NSD.heroPhoto = "images/hero.jpg";
    in each designer's lists below so filters and the quiz work. */
 NSD.options = {
   regions: ["San Francisco", "Peninsula", "South Bay", "East Bay", "Marin", "Wine Country", "Sacramento & Tahoe", "Monterey & Santa Cruz"],
+  /* Choice shown in the quiz, directory and project form for projects beyond the
+     8 regions. It matches members who work virtually or travel (see workModes). */
+  outsideRegion: "Outside Northern California",
+  /* How a member works with clients:
+     "in-person" = meets on site locally, "virtual" = video calls / e-design,
+     "travel" = will fly or drive out for projects beyond their regions. */
+  workModes: { "in-person": "In person", "virtual": "Virtual design", "travel": "Travels for projects" },
   styles: ["Modern", "Warm Minimal", "Transitional", "Traditional", "Coastal", "Eclectic", "Mediterranean", "Modern Farmhouse"],
   projects: ["Full Remodel", "New Build", "Addition or ADU", "Plans & Permits", "Kitchen & Bath", "Furnishing & Styling", "Multi-Unit & Development", "Model Homes & Staging"],
   specialties: ["Interior Design", "Kitchen & Bath Design", "Architecture", "Architecture + Interiors", "Building Design & Permits", "Building Design + Interiors", "Landscape Design", "Staging & Styling"],
@@ -93,6 +101,7 @@ NSD.designers = [
     featured: true,
     city: "Mill Valley",
     regions: ["Marin", "San Francisco", "Wine Country"],
+    workModes: ["in-person", "virtual", "travel"],
     styles: ["Warm Minimal", "Coastal", "Modern"],
     projects: ["Full Remodel", "New Build", "Furnishing & Styling"],
     clients: ["Homeowners", "Builders"],
@@ -137,6 +146,7 @@ NSD.designers = [
     featured: true,
     city: "Oakland",
     regions: ["East Bay", "San Francisco", "Peninsula"],
+    workModes: ["in-person", "virtual"],
     styles: ["Modern", "Eclectic", "Warm Minimal"],
     projects: ["New Build", "Full Remodel", "Addition or ADU", "Multi-Unit & Development"],
     clients: ["Homeowners", "Builders", "Developers"],
@@ -178,6 +188,7 @@ NSD.designers = [
     featured: true,
     city: "Los Gatos",
     regions: ["South Bay", "Peninsula", "Monterey & Santa Cruz"],
+    workModes: ["in-person", "virtual", "travel"],
     styles: ["Mediterranean", "Transitional", "Traditional", "Warm Minimal"],
     projects: ["Full Remodel", "Kitchen & Bath", "Furnishing & Styling"],
     clients: ["Homeowners"],
@@ -219,6 +230,7 @@ NSD.designers = [
     featured: false,
     city: "San Mateo",
     regions: ["Peninsula", "San Francisco", "South Bay"],
+    workModes: ["in-person", "virtual"],
     styles: ["Modern", "Transitional", "Warm Minimal"],
     projects: ["Kitchen & Bath", "Full Remodel"],
     clients: ["Homeowners", "Builders"],
@@ -260,6 +272,7 @@ NSD.designers = [
     featured: false,
     city: "San Francisco",
     regions: ["San Francisco", "Peninsula", "East Bay"],
+    workModes: ["in-person", "travel"],
     styles: ["Modern", "Eclectic", "Transitional", "Warm Minimal"],
     projects: ["Multi-Unit & Development", "Model Homes & Staging", "Full Remodel"],
     clients: ["Builders", "Developers"],
@@ -301,6 +314,7 @@ NSD.designers = [
     featured: false,
     city: "Healdsburg",
     regions: ["Wine Country", "Marin", "Sacramento & Tahoe"],
+    workModes: ["in-person", "virtual", "travel"],
     styles: ["Modern Farmhouse", "Warm Minimal", "Traditional"],
     projects: ["New Build", "Full Remodel", "Furnishing & Styling"],
     clients: ["Homeowners", "Builders"],
@@ -342,6 +356,7 @@ NSD.designers = [
     featured: false,
     city: "San Jose",
     regions: ["South Bay", "Peninsula", "East Bay"],
+    workModes: ["in-person"],
     styles: ["Transitional", "Modern", "Coastal", "Warm Minimal"],
     projects: ["Model Homes & Staging", "Furnishing & Styling"],
     clients: ["Homeowners", "Builders", "Developers"],
@@ -383,6 +398,7 @@ NSD.designers = [
     featured: false,
     city: "Berkeley",
     regions: ["East Bay", "Marin", "Wine Country", "Monterey & Santa Cruz"],
+    workModes: ["in-person"],
     styles: ["Coastal", "Modern", "Mediterranean"],
     projects: ["New Build", "Full Remodel", "Multi-Unit & Development"],
     clients: ["Homeowners", "Builders", "Developers"],
@@ -426,6 +442,7 @@ NSD.designers = [
     featured: false,
     city: "Sacramento",
     regions: ["Sacramento & Tahoe", "East Bay", "Wine Country"],
+    workModes: ["in-person", "virtual"],
     styles: ["Modern Farmhouse", "Modern", "Transitional"],
     projects: ["Plans & Permits", "New Build", "Addition or ADU", "Full Remodel", "Multi-Unit & Development"],
     clients: ["Homeowners", "Builders", "Developers"],
@@ -470,6 +487,7 @@ NSD.designers = [
     featured: false,
     city: "Palo Alto",
     regions: ["Peninsula", "South Bay", "San Francisco"],
+    workModes: ["in-person", "virtual", "travel"],
     styles: ["Warm Minimal", "Transitional", "Modern", "Traditional"],
     projects: ["New Build", "Full Remodel", "Addition or ADU", "Plans & Permits", "Kitchen & Bath"],
     clients: ["Homeowners", "Builders"],

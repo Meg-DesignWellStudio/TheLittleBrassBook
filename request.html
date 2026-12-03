@@ -67,7 +67,15 @@
           </div>
           <div class="field"><label for="r-project">Project type</label><select id="r-project" name="project_type" required></select></div>
           <div class="field"><label for="r-region">Region</label><select id="r-region" name="region" required></select></div>
-          <div class="field"><label for="r-city">City</label><input id="r-city" type="text" name="city" placeholder="e.g. Mill Valley"></div>
+          <div class="field"><label for="r-city">Project location</label><input id="r-city" type="text" name="city" placeholder="City, state or country, e.g. Mill Valley or Austin, TX"></div>
+          <div class="field full"><label>How you'd like to work</label>
+            <div class="checks">
+              <label><input type="radio" name="work_mode" value="in-person"> In person</label>
+              <label><input type="radio" name="work_mode" value="virtual"> Virtually</label>
+              <label><input type="radio" name="work_mode" value="travel"> In person, and I'll fly the designer out</label>
+              <label><input type="radio" name="work_mode" value="either"> Open to either</label>
+            </div>
+          </div>
           <div class="field"><label for="r-budget">Total budget, including construction</label><select id="r-budget" name="budget"></select></div>
           <div class="field"><label for="r-stage">Where you are</label><select id="r-stage" name="project_stage"></select></div>
           <div class="field"><label for="r-stories">Stories (if building or adding)</label><select id="r-stories" name="stories"><option value="">Select</option><option>1 story</option><option>2 stories</option><option>2 stories + basement</option><option>3 or more stories</option><option>Not applicable</option></select></div>

@@ -28,6 +28,11 @@
   }
   const serviceLabel = (d) => d.services.map((x) => x === PLANS ? plansLabel(d) : x).join(", ") + (hasArchAndInterior(d) ? " (one studio)" : "");
   const DCA_SEARCH = "https://search.dca.ca.gov/";
+  const OUTSIDE = G.options.outsideRegion;
+  const modes = (d) => d.workModes || ["in-person"];
+  const worksRemote = (d) => modes(d).includes("virtual") || modes(d).includes("travel");
+  // Does this member serve a region? Outside Northern California = works virtually or travels.
+  const servesRegion = (d, r) => !r || (r === OUTSIDE ? worksRemote(d) : d.regions.includes(r));
   const budgetLabel = (n) => (G.options.budgets.find((b) => b.id === n) || {}).label || "";
 
   /* ---------- Header & footer (edit nav links here) ---------- */
@@ -347,7 +352,7 @@
   function initDesigners() {
     const grid = $("#designer-grid");
     if (!grid) return;
-    fillSelect($("#f-region"), G.options.regions, "All regions");
+    fillSelect($("#f-region"), [...G.options.regions, OUTSIDE], "All regions");
     fillSelect($("#f-style"), G.options.styles, "All styles", STYLE_EXTRAS);
     fillSelect($("#f-pro"), G.options.professions, "All professionals");
     fillSelect($("#f-project"), G.options.projects, "All project types");
@@ -363,7 +368,7 @@
       const service = $("#f-service").value, pro = $("#f-pro") ? $("#f-pro").value : "", region = $("#f-region").value, style = $("#f-style").value, project = $("#f-project").value, client = $("#f-client").value;
       const list = G.designers.filter((d) => {
         const hay = [d.name, d.studio, d.city, d.specialty, d.tagline, d.profession, serviceLabel(d), drawsPlans(d) ? "blueprints plans permits floor plans" : "", ...(d.permitCities || []), ...d.styles, ...d.regions, ...d.projects].join(" ").toLowerCase();
-        return (!q || hay.includes(q)) && matchesService(d, service) && (!pro || d.profession === pro) && (!region || d.regions.includes(region)) && (!style || style === "unsure" || (style === "open" ? d.styles.length >= VERSATILE : d.styles.includes(style))) &&
+        return (!q || hay.includes(q)) && matchesService(d, service) && (!pro || d.profession === pro) && servesRegion(d, region) && (!style || style === "unsure" || (style === "open" ? d.styles.length >= VERSATILE : d.styles.includes(style))) &&
           (!project || d.projects.includes(project)) && (!client || d.clients.includes(client));
       }).sort((a, b) => (style === "open" ? b.styles.length - a.styles.length : 0) || (b.featured - a.featured));
       grid.innerHTML = styleNote(style) + (list.length ? list.map((d) => designerCard(d, { showFeatured: true })).join("")
@@ -399,6 +404,7 @@
               <div><dt>Services</dt><dd>${esc(serviceLabel(d))}</dd></div>
               <div><dt>Experience</dt><dd>${d.years} years</dd></div>
               <div><dt>Areas served</dt><dd>${d.regions.map(esc).join(", ")}</dd></div>
+              <div><dt>Works with clients</dt><dd>${modes(d).map((x) => esc(G.options.workModes[x] || x)).join(" · ")}</dd></div>
               <div><dt>Styles</dt><dd>${d.styles.map(esc).join(", ")}</dd></div>
               <div><dt>Projects</dt><dd>${d.projects.map(esc).join(", ")}</dd></div>
               <div><dt>Works with</dt><dd>${d.clients.map(esc).join(", ")}</dd></div>
@@ -464,7 +470,7 @@
 
   function initRequest() {
     if (!$("#picked-list")) return;
-    fillSelect($("#r-region"), G.options.regions, "Select a region");
+    fillSelect($("#r-region"), [...G.options.regions, OUTSIDE], "Select a region");
     fillSelect($("#r-project"), G.options.projects, "Select a project type");
     fillSelect($("#r-budget"), G.options.budgets.map((b) => b.label), "Select a range");
     fillSelect($("#r-stage"), G.options.stages.map((s) => s.label), "Select a stage");
@@ -488,7 +494,12 @@
       ["Builders", "A builder or contractor", "I need a design partner for my projects"],
       ["Developers", "A developer", "Multifamily, spec homes or communities"]] },
     { part: "Your project", key: "project", title: "What kind of project is it?", options: G.options.projects.map((p) => [p, p, ""]) },
-    { part: "Your project", key: "region", title: "Where is the project?", options: G.options.regions.map((r) => [r, r, ""]) },
+    { part: "Your project", key: "region", title: "Where is the project?", options: [...G.options.regions.map((r) => [r, r, ""]), [OUTSIDE, OUTSIDE, "Anywhere else in California, the U.S. or abroad"]] },
+    { part: "Your project", key: "mode", title: "How would you like to work with your designer?", options: [
+      ["in-person", "In person", "Site visits and meetings at my home"],
+      ["virtual", "Virtually", "Video calls, e-design and shared boards are perfect"],
+      ["travel", "In person, and I'll fly them out", "I'm happy to cover travel for the right designer"],
+      ["either", "Open to either", "Whatever works best for the project"]] },
     { part: "Your project", key: "service", title: "What kind of help do you need most?", options: [
       ["interior", "Interior design", "Layouts, finishes, furnishings: the whole interior picture"],
       ["plans", "House plans & permits", "Floor plans, elevations and permit drawings for a remodel, addition, ADU or new home"],
@@ -533,7 +544,18 @@
     const PROJ_MAX = 16, STY_MAX = 3, WORK_MAX = 6, PERS_MAX = 3;
     if (d.clients.includes(a.client)) proj += 3;
     if (d.projects.includes(a.project)) { proj += 3; reasons.push(`Does ${a.project.toLowerCase()} projects`); }
-    if (d.regions.includes(a.region)) { proj += 3; reasons.push(`Works in ${a.region}`); }
+    if (a.region === OUTSIDE) {
+      // Projects beyond Northern California: the member must work virtually or travel.
+      if (a.mode === "virtual" && modes(d).includes("virtual")) { proj += 3; reasons.push("Works virtually, wherever you are"); }
+      else if ((a.mode === "travel" || a.mode === "in-person") && modes(d).includes("travel")) { proj += 3; reasons.push("Travels for projects beyond the Bay Area"); }
+      else if (a.mode === "either" && worksRemote(d)) { proj += 3; reasons.push(modes(d).includes("travel") ? "Travels or works virtually" : "Works virtually, wherever you are"); }
+      else proj -= 3;
+    } else if (d.regions.includes(a.region)) {
+      proj += 3; reasons.push(`Works in ${a.region}`);
+      if (a.mode === "virtual" && modes(d).includes("virtual")) reasons.push("Happy to work virtually");
+    } else if ((a.mode === "virtual" && modes(d).includes("virtual")) || (a.mode === "travel" && modes(d).includes("travel"))) {
+      proj += 2; reasons.push(a.mode === "virtual" ? "Works virtually" : "Travels for projects");
+    }
     const want = { interior: "Interior Design", plans: PLANS, "kitchen-bath": "Kitchen & Bath Design", landscape: "Landscape Design", staging: "Staging & Styling" }[a.service];
     if (a.service === "both") {
       if (hasArchAndInterior(d)) { proj += 3; reasons.push("Plans and interiors under one roof"); }
@@ -672,6 +694,7 @@
     function profileChips() {
       const chips = [
         ["Project", `${answers.project} · ${answers.region}`],
+        ["Working", { "in-person": "In person", virtual: "Virtually", travel: "In person, will fly designer out", either: "Open to in person or virtual" }[answers.mode] || ""],
         ["Stage", (G.options.stages.find((s) => s.id === answers.stage) || {}).label || ""],
         ["Budget", budgetLabel(Number(answers.budget))],
         ["Style", answers.styles && answers.styles.length ? `Loves ${answers.styles.join(", ")}` : answers.styleMode === "open" ? "Open-minded" : "Doesn't know yet, wants help finding it"],
@@ -713,7 +736,7 @@
       $("#send-matches").addEventListener("click", () => {
         setPicks(top.map((t) => t.d.id));
         const svcLabel = { interior: "Interior design", plans: "House plans & permits", architect: "A licensed architect", both: "Plans + interiors together", notsure: "Not sure who I need", "kitchen-bath": "Kitchen & bath design", landscape: "Landscape design", staging: "Staging & styling" }[answers.service];
-        const qs = new URLSearchParams({ service: svcLabel, region: answers.region, project: answers.project, budget: budgetLabel(Number(answers.budget)), stage: (G.options.stages.find((s) => s.id === answers.stage) || {}).label || "", from: "quiz",
+        const qs = new URLSearchParams({ service: svcLabel, region: answers.region, project: answers.project, budget: budgetLabel(Number(answers.budget)), stage: (G.options.stages.find((s) => s.id === answers.stage) || {}).label || "", mode: answers.mode || "", from: "quiz",
           profile: [PERSONA.involvement[answers.involvement], PERSONA.communication[answers.communication], PERSONA.decisions[answers.decisions], PERSONA.vibe[answers.vibe], answers.styles && answers.styles.length ? `Loves ${answers.styles.join(", ")}` : answers.styleMode === "open" ? "Open-minded on style" : "Doesn't know their style yet"].join("; ") });
         location.href = `request.html?${qs}`;
       });
@@ -907,6 +930,7 @@
       [["region", "#r-region"], ["project", "#r-project"], ["budget", "#r-budget"], ["stage", "#r-stage"]].forEach(([k, s]) => {
         if (params.get(k) && $(s)) $(s).value = params.get(k);
       });
+      if (params.get("mode")) $$('input[name="work_mode"]').forEach((r) => { if (r.value === params.get("mode")) r.checked = true; });
       if (params.get("from") === "quiz" && $("#quiz-note")) $("#quiz-note").hidden = false;
       if (params.get("profile") && $("#profile-field")) $("#profile-field").value = params.get("profile");
     }
