@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a Project | The Little Brass Book</title>
+  <meta name="description" content="Send one project form to three Northern California designers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Start a project</span>
+      <h1>Tell us about your project once</h1>
+      <p class="lede">Your form goes to each designer you've chosen, along with your design profile and Idea Book. Each designer reviews your project and says yes before reaching out, usually within 48 hours. It's free for homeowners, with no obligation.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Your designers</span>
+        <h2 style="margin-bottom:24px">Sending to</h2>
+        <p class="notice" id="quiz-note" hidden style="margin-bottom:20px">These are your quiz matches. You can remove anyone or add others before sending.</p>
+        <div class="picked-list" id="picked-list"></div>
+        <p class="notice" id="ideas-note" hidden style="margin-bottom:20px"></p>
+        <p style="color:var(--muted);font-size:.92rem">Want different designers? <a href="designers.html">Browse all designers</a> or <a href="quiz.html">take the quiz</a>.</p>
+      </div>
+
+      <form class="form-card js-netlify" name="project-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate="picks" data-redirect="thanks.html">
+        <input type="hidden" name="form-name" value="project-request">
+        <input type="hidden" name="designers" id="designers-field" value="">
+        <input type="hidden" name="idea_book" id="ideas-field" value="">
+        <input type="hidden" name="compatibility_profile" id="profile-field" value="">
+        <p class="hidden-field"><label>Leave blank <input name="bot-field"></label></p>
+        <div class="form-grid">
+          <div class="field"><label for="r-name">Your name</label><input id="r-name" type="text" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="r-company">Company (optional)</label><input id="r-company" type="text" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="r-email">Email</label><input id="r-email" type="email" name="email" required autocomplete="email"></div>
+          <div class="field"><label for="r-phone">Phone</label><input id="r-phone" type="tel" name="phone" autocomplete="tel"></div>
+          <div class="field full"><label>I am a…</label>
+            <div class="checks">
+              <label><input type="radio" name="client_type" value="Homeowner" required> Homeowner</label>
+              <label><input type="radio" name="client_type" value="Builder / Contractor"> Builder / Contractor</label>
+              <label><input type="radio" name="client_type" value="Developer"> Developer</label>
+              <label><input type="radio" name="client_type" value="Real estate / Other"> Real estate / Other</label>
+            </div>
+          </div>
+          <div class="field full"><label>Services needed</label>
+            <div class="checks">
+              <label><input type="radio" name="services_needed" value="Interior design" required> Interior design</label>
+              <label><input type="radio" name="services_needed" value="House plans & permits"> House plans &amp; permits</label>
+              <label><input type="radio" name="services_needed" value="A licensed architect"> A licensed architect</label>
+              <label><input type="radio" name="services_needed" value="Plans + interiors together"> Plans + interiors together</label>
+              <label><input type="radio" name="services_needed" value="Kitchen & bath design"> Kitchen &amp; bath</label>
+              <label><input type="radio" name="services_needed" value="Landscape design"> Landscape</label>
+              <label><input type="radio" name="services_needed" value="Staging & styling"> Staging &amp; styling</label>
+              <label><input type="radio" name="services_needed" value="Not sure who I need"> Not sure who I need</label>
+            </div>
+          </div>
+          <div class="field"><label for="r-project">Project type</label><select id="r-project" name="project_type" required></select></div>
+          <div class="field"><label for="r-region">Region</label><select id="r-region" name="region" required></select></div>
+          <div class="field"><label for="r-city">City</label><input id="r-city" type="text" name="city" placeholder="e.g. Mill Valley"></div>
+          <div class="field"><label for="r-budget">Total budget, including construction</label><select id="r-budget" name="budget"></select></div>
+          <div class="field"><label for="r-stage">Where you are</label><select id="r-stage" name="project_stage"></select></div>
+          <div class="field"><label for="r-stories">Stories (if building or adding)</label><select id="r-stories" name="stories"><option value="">Select</option><option>1 story</option><option>2 stories</option><option>2 stories + basement</option><option>3 or more stories</option><option>Not applicable</option></select></div>
+          <div class="field"><label for="r-sqft">Approximate square footage</label><input id="r-sqft" type="text" name="square_feet" placeholder="e.g. 2,400 existing, adding 600"></div>
+          <div class="field full"><label>What you already have</label>
+            <div class="checks">
+              <label><input type="checkbox" name="have" value="Existing plans"> Existing plans</label>
+              <label><input type="checkbox" name="have" value="Site survey"> Site survey</label>
+              <label><input type="checkbox" name="have" value="Soils report"> Soils report</label>
+              <label><input type="checkbox" name="have" value="HOA guidelines"> HOA guidelines</label>
+              <label><input type="checkbox" name="have" value="A builder"> A builder</label>
+              <label><input type="checkbox" name="have" value="Permit already issued"> Permit already issued</label>
+            </div>
+          </div>
+          <div class="field full"><label for="r-timeline">Timeline</label>
+            <select id="r-timeline" name="timeline">
+              <option value="">Select a timeline</option><option>Ready now</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just exploring</option>
+            </select>
+          </div>
+          <div class="field full"><label for="r-message">Tell us about your project</label><textarea id="r-message" name="message" required placeholder="What you'd like to build or change, rooms involved, the feel you're after, and anything you know about the property or your city…"></textarea></div>
+          <div class="field full"><label class="checks" style="display:block"><span style="display:inline-flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.92rem"><input type="checkbox" name="newsletter_opt_in" value="yes"> Also send me the weekly newsletter</span></label></div>
+        </div>
+        <button class="btn btn-gold" type="submit" style="margin-top:26px;width:100%">Send to my designers</button>
+        <p class="hint" style="margin-top:14px;font-size:.82rem;color:var(--muted)">By sending, you agree that your selected designers may contact you about this project.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

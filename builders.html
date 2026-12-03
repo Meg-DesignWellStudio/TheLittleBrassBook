@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Builders & Developers | The Little Brass Book</title>
+  <meta name="description" content="Design partners for builders and developers in Northern California: model homes, spec homes, multifamily, staging and finish packages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">For builders &amp; developers</span>
+      <h1>Design partners who build on <em class="gold">your</em> timeline</h1>
+      <p class="lede">From spec homes to 200-unit communities, our members speak your language: drawings, schedules, budgets and finish packages that hold up in the field and in the market.</p>
+      <div class="btn-row">
+        <a class="btn" href="designers.html?client=Builders">Designers for builders</a>
+        <a class="btn btn-outline" href="designers.html?client=Developers">Designers for developers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="builders">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">For builders &amp; contractors</span><h2>Fewer change orders. Happier clients.</h2></div>
+      <div class="grid-3">
+        <div class="feature"><h4>In at framing</h4><p>Designers who plan blocking, lighting and niches before drywall, when changes are nearly free.</p></div>
+        <div class="feature"><h4>Clear documentation</h4><p>Elevations, finish schedules and specs your crews and subs can actually build from.</p></div>
+        <div class="feature"><h4>Selections on schedule</h4><p>Long-lead items ordered on time, so tile, plumbing and appliances never hold up the job.</p></div>
+        <div class="feature"><h4>Client management</h4><p>A designer who guides homeowner decisions, so you spend less time in meetings.</p></div>
+        <div class="feature"><h4>Trade pricing</h4><p>Members with trade accounts and fabricator relationships that stretch your budget.</p></div>
+        <div class="feature"><h4>Plans &amp; permit sets</h4><p>Licensed architects and building designers who draw plans, elevations and permit sets and take them through plan check, alone or paired with interior design.</p></div>
+        <div class="feature"><h4>Repeat partnership</h4><p>Find a designer you trust and bring them to your next five projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-bay" id="developers">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">For developers</span><h2>Spaces that lease and sell faster</h2><p class="lede">Our members design for the market as well as for the mood board.</p></div>
+      <div class="grid-4">
+        <div class="feature"><h4>Multifamily</h4><p>Unit finish packages, corridors, lobbies and amenity floors.</p></div>
+        <div class="feature"><h4>Model homes</h4><p>Merchandised models that sell the whole community.</p></div>
+        <div class="feature"><h4>Spec homes</h4><p>Finish selections tuned to the neighborhood and price point.</p></div>
+        <div class="feature"><h4>Staging</h4><p>Fast-turn staging with in-house furniture inventories.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand">
+    <div class="container">
+      <div class="section-head" style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+        <div><span class="eyebrow">Trade-ready members</span><h2>Designers who work with builders &amp; developers</h2></div>
+        <a class="text-link" href="designers.html?client=Developers">See all</a>
+      </div>
+      <div class="grid-3" id="builder-designers"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:start">
+      <div>
+        <span class="eyebrow">Multiple projects or a portfolio?</span>
+        <h2>Tell us what you're building</h2>
+        <p class="lede">For multi-project or portfolio needs, we'll personally recommend designers with the right capacity and experience.</p>
+      </div>
+      <form class="form-card js-netlify" name="trade-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you! We'll be in touch within two business days with designer recommendations.">
+        <input type="hidden" name="form-name" value="trade-inquiry">
+        <p class="hidden-field"><label>Leave blank <input name="bot-field"></label></p>
+        <div class="form-grid">
+          <div class="field"><label for="t-name">Name</label><input id="t-name" type="text" name="name" required></div>
+          <div class="field"><label for="t-company">Company</label><input id="t-company" type="text" name="company" required></div>
+          <div class="field"><label for="t-email">Email</label><input id="t-email" type="email" name="email" required></div>
+          <div class="field"><label for="t-phone">Phone</label><input id="t-phone" type="tel" name="phone"></div>
+          <div class="field"><label for="t-type">I am a</label><select id="t-type" name="role"><option>Builder / GC</option><option>Developer</option><option>Architect</option><option>Real estate / Other</option></select></div>
+          <div class="field"><label for="t-units">Projects or units</label><input id="t-units" type="text" name="scale" placeholder="e.g. 3 spec homes, 48 units"></div>
+          <div class="field full"><label for="t-msg">Project details</label><textarea id="t-msg" name="message" placeholder="Locations, timing, scope, and what you need from a designer"></textarea></div>
+        </div>
+        <button class="btn btn-gold" type="submit" style="margin-top:24px;width:100%">Request recommendations</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

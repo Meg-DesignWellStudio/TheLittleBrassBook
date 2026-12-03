@@ -1,0 +1,9 @@
+# Netlify settings for The Little Brass Book.
+# Plain HTML site: no build step needed. Netlify publishes this folder as-is.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

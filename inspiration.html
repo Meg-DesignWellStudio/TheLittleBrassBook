@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspiration &amp; Idea Book | The Little Brass Book</title>
+  <meta name="description" content="Browse real projects and before-and-afters from Northern California designers. Save favorites to your Idea Book and send them with your project request.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Inspiration &amp; Idea Book</span>
+      <h1>Fall for a room. <em class="gold">Then</em> meet its designer.</h1>
+      <p class="lede">Every project here was designed by a Brass Book member. Tap ♥ to save what you love to your Idea Book. Your saved projects go along with your project request, so designers see your taste right away.</p>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="container">
+      <div class="inspo-bar">
+        <div class="view-tabs" role="tablist">
+          <button type="button" class="view-tab on" data-view="all">All projects</button>
+          <button type="button" class="view-tab" data-view="saved">♥ My Idea Book (<span class="idea-count">0</span>)</button>
+        </div>
+        <div class="inspo-filters">
+          <select id="i-room" aria-label="Room"></select>
+          <select id="i-style" aria-label="Style"></select>
+          <label><input type="checkbox" id="i-ba"> Before &amp; afters only</label>
+        </div>
+      </div>
+      <div id="ideabook-bar" hidden></div>
+      <div class="inspo-grid" id="inspo-grid"></div>
+    </div>
+  </section>
+  <section class="section bg-sand cta-band">
+    <div class="container">
+      <span class="eyebrow">Know what you love?</span>
+      <h2>Now find who you'll love working with</h2>
+      <div class="btn-row"><a class="btn btn-gold" href="quiz.html">Find Your Match</a><a class="btn btn-outline" href="designers.html">Browse Designers</a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
