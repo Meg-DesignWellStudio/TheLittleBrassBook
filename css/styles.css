@@ -797,3 +797,17 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .founder-sign { margin-top: 28px; font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
 .founder-sign span { display: block; font-size: 2.2rem; color: var(--clay); margin-top: 4px; }
 @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; gap: 40px; } .founder-portrait { max-width: 360px; } }
+
+/* Rooted in Northern California, designing everywhere */
+.rooted { background: var(--sand); }
+.rooted-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
+.rooted-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); display: block; filter: brightness(.95) saturate(.9); }
+.rooted-text h2 { margin-bottom: 22px; }
+.rooted-text p { color: var(--ink-soft); font-size: 1.02rem; }
+.rooted-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 30px; border-top: 1px solid var(--linen); }
+.rooted-points div { padding: 18px 18px 0 0; }
+.rooted-points div + div { padding-left: 18px; border-left: 1px solid var(--linen); }
+.rooted-points strong { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.35rem; color: var(--clay); margin-bottom: 4px; }
+.rooted-points span { font-size: .86rem; color: var(--muted); }
+.rooted .btn-row { align-items: center; gap: 22px; }
+@media (max-width: 860px) { .rooted-grid { grid-template-columns: 1fr; gap: 40px; } .rooted-img { max-width: 380px; } .rooted-points { grid-template-columns: 1fr; } .rooted-points div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linen); } }
